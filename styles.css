@@ -105,15 +105,15 @@ a { text-decoration: none; color: inherit; }
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.8rem;
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .nav-logo-mark {
-  width: 32px; height: 32px;
+  width: 35px; height: 35px;
   border-radius: 50%;
   background: var(--primary);
   color: var(--primary-fg);
@@ -124,8 +124,16 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   justify-content: center;
   transition: transform 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
 }
-.nav-logo:hover .nav-logo-mark { transform: scale(1.08); }
+
+.nav-logo-mark img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.nav-logo:hover .nav-logo-mark { transform: scale(1.1); }
 
 .nav-links {
   display: flex;
@@ -249,7 +257,7 @@ a { text-decoration: none; color: inherit; }
 .hero-blob-1 {
   position: absolute; top: 5%; left: -12%;
   width: 520px; height: 520px;
-  background: hsla(161, 89%, 25%, 0.05);
+  background: hsla(161, 89%, 50%, 0.10);
   border-radius: 50%; filter: blur(90px);
   pointer-events: none;
 }
@@ -408,7 +416,7 @@ a { text-decoration: none; color: inherit; }
 .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.75rem; }
 .contact-icon {
   width: 40px; height: 40px; border-radius: 50%;
-  background: hsla(161, 89%, 25%, 0.1);
+  background: hsl(222, 83%, 16%);
   color: var(--primary);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
