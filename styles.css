@@ -124,7 +124,7 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   justify-content: center;
   transition: transform 0.2s;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .nav-logo-mark img {
@@ -370,6 +370,7 @@ a { text-decoration: none; color: inherit; }
   background: var(--secondary);
   border: 1px solid var(--border);
   position: relative; overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 .about-visual-dots {
   position: absolute; inset: 0;
@@ -379,7 +380,7 @@ a { text-decoration: none; color: inherit; }
 .about-visual-dots img {
   width: 100%;
   height: 100%;
-  object-fit: scale-down;
+  object-fit: cover;
 }
 .about-text h2 { font-size: 1.8rem; font-weight: 400; margin-bottom: 1.25rem; }
 .about-text h3 { font-size: 1.4rem; font-weight: 400; margin: 2rem 0 0.9rem; }
@@ -489,4 +490,66 @@ input.error, textarea.error {
   .about-layout, .contact-layout { padding: 2rem 1.5rem 4rem; }
   .about-heading h1  { font-size: 2.2rem; }
   .contact-heading h1 { font-size: 2rem; }
+}
+
+
+
+
+
+/* Normal image */
+.img-card {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    cursor: pointer;
+}
+
+.img-card img {
+    width: 100%;
+    display: block;
+    border-radius: 24px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 9999;
+}
+
+/* Enlarged image */
+.overlay img {
+    width: auto;
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 20px;
+    object-fit: contain;
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 3rem;
+    color: white;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* Open modal */
+#img-modal:checked ~ .overlay {
+    opacity: 1;
+    visibility: visible;
 }
